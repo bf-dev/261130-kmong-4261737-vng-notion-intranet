@@ -1,0 +1,24 @@
+{
+  "customer": {
+    "partnerId": "4261737",
+    "name": "VNG Academy",
+    "note": "Malaysia English academy, Korean staff. Same customer as projects/260817-kmong-4261737-vng-qr-attendance."
+  },
+  "partnerId": "4261737",
+  "customerId": "90d24dc8-ac13-4ba9-be7f-aee07dcb153c",
+  "customerName": "톡톡튀는개발자1065",
+  "order": {
+    "remoteOrderId": "7766404",
+    "title": "Notion intranet (5 areas + Google Drive index + WhatsApp alerts)",
+    "amount": 250000,
+    "status": "ONGOING",
+    "dueAt": "2026-12-05T03:51:00Z"
+  },
+  "project": {
+    "name": "VNG Notion intranet",
+    "kind": "Notion workspace build (customer workspace 'VNG 아카데미') + small WhatsApp alert worker",
+    "notionWorkspace": "VNG 아카데미 (space e196fb3e-77de-4c81-ba23-9fa8195efa12), we are a workspace owner as contact@neoworks.us",
+    "relatedProjects": ["260817-kmong-4261737-vng-qr-attendance"]
+  },
+  "createdAt": "2026-11-30"
+}
