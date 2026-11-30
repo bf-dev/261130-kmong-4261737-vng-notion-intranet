@@ -1,0 +1,94 @@
+{
+  "root": "4281b10c-4f22-8065-a35d-f6111e629e04",
+  "root_head": [
+    "4281b10c-4f22-81a0-9744-c47928605aa4",
+    "4281b10c-4f22-81cc-b279-c7334f9db084",
+    "4281b10c-4f22-81db-bb3c-fdce7e6d1f76"
+  ],
+  "db_notice": {
+    "db": "4281b10c-4f22-8114-ae07-cdddb305625d",
+    "ds": "4281b10c-4f22-817b-ab0f-000b249b0692"
+  },
+  "root_cal_head": [
+    "4281b10c-4f22-813a-875c-ec9af068f530"
+  ],
+  "db_calendar": {
+    "db": "4281b10c-4f22-816b-a447-dc02b77d5215",
+    "ds": "4281b10c-4f22-81b2-8d81-000b5dd63d34"
+  },
+  "root_menu_head": [
+    "4281b10c-4f22-813f-b301-f2aa697869ff"
+  ],
+  "page_rubric": "4281b10c-4f22-8115-918a-ef217f20ae28",
+  "page_students": "4281b10c-4f22-8197-993a-c42062cd4f36",
+  "page_library": "4281b10c-4f22-811b-96c4-d5164ad7ca3d",
+  "page_admin": "4281b10c-4f22-81ac-9411-f84905e1d65c",
+  "page_settings": "4281b10c-4f22-819c-a13c-ec0067165513",
+  "page_guide": "4281b10c-4f22-8111-aca9-cabdee81c8ff",
+  "settings_head": [
+    "4281b10c-4f22-81ed-b016-f269a99fa7e4"
+  ],
+  "db_recipients": {
+    "db": "4281b10c-4f22-8113-bf9a-c3de738b30e0",
+    "ds": "4281b10c-4f22-8126-94eb-000b8662ffba"
+  },
+  "db_settings": {
+    "db": "4281b10c-4f22-8137-8864-e29f4eded139",
+    "ds": "4281b10c-4f22-81ff-bb29-000bc29e2be6"
+  },
+  "admin_head": [
+    "4281b10c-4f22-812d-bf0d-ce89a43eed86"
+  ],
+  "db_leave": {
+    "db": "4281b10c-4f22-81f8-804e-ea4089135a18",
+    "ds": "4281b10c-4f22-81b7-8c14-000b9760e8a6"
+  },
+  "rel_cal_leave": {
+    "syncedName": "Related to 학원 통합 캘린더 (근태 신청)"
+  },
+  "rel_cal_leave_rename": "Related to 학원 통합 캘린더 (근태 신청)",
+  "students_head": [
+    "4281b10c-4f22-8121-bfba-ed5299017ddd"
+  ],
+  "db_students": {
+    "db": "4281b10c-4f22-8174-b447-eb0eb60ce3e6",
+    "ds": "4281b10c-4f22-810d-849e-000b4f2f6b40"
+  },
+  "students_records_head": [
+    "4281b10c-4f22-8136-bf36-ecc95271d8c0",
+    "4281b10c-4f22-818e-a5b3-cceb7e327f8e"
+  ],
+  "db_leveltest": {
+    "db": "4281b10c-4f22-81a2-bd05-d1e8beea27df",
+    "ds": "4281b10c-4f22-81c1-bda8-000bef6e2804"
+  },
+  "db_leveltest_rel": "N%5DF%3F",
+  "db_counsel": {
+    "db": "4281b10c-4f22-8168-8c51-c265f6acceac",
+    "ds": "4281b10c-4f22-8107-a727-000b819c9b91"
+  },
+  "db_counsel_rel": "%7DzWj",
+  "db_handover": {
+    "db": "4281b10c-4f22-81e3-b6d6-eb74abd1c720",
+    "ds": "4281b10c-4f22-815a-851a-000b1be110ea"
+  },
+  "db_handover_rel": "t%7BV%3B",
+  "rubric_head": [
+    "4281b10c-4f22-8129-b064-c401da55b0a9"
+  ],
+  "db_rubric": {
+    "db": "4281b10c-4f22-812c-968f-dcb6ef985c68",
+    "ds": "4281b10c-4f22-8198-9529-000ba436f77c"
+  },
+  "rubric_rel": "%5DnrX",
+  "rubric_formulas": true,
+  "students_rollups": true,
+  "notice_formula": true,
+  "lib_head": [
+    "4281b10c-4f22-81dc-903c-e1c14481bc24"
+  ],
+  "db_library": {
+    "db": "4281b10c-4f22-811c-926c-cf2b3c7a362e",
+    "ds": "4281b10c-4f22-81ce-abd3-000b8298a845"
+  }
+}
