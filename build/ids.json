@@ -90,5 +90,30 @@
   "db_library": {
     "db": "4281b10c-4f22-811c-926c-cf2b3c7a362e",
     "ds": "4281b10c-4f22-81ce-abd3-000b8298a845"
-  }
+  },
+  "seed_set_threshold": "4281b10c-4f22-81a1-8ec3-ee390db37c3e",
+  "seed_set_whatsapp": "4281b10c-4f22-8159-9966-c8bd00129add",
+  "seed_recipient": "4281b10c-4f22-81a5-b179-cd0556619ded",
+  "seed_student1": "4281b10c-4f22-8189-a75f-cec806c20262",
+  "seed_student2": "4281b10c-4f22-8146-b1fb-f432d8f18d57",
+  "seed_rub1": "4281b10c-4f22-8164-96f9-cfdef9de207d",
+  "seed_rub2": "4281b10c-4f22-8134-a7d2-e2f425fef4e4",
+  "seed_rub3": "4281b10c-4f22-81c7-966a-c1f8992ebbe4",
+  "seed_rub4": "4281b10c-4f22-811c-8635-d15d21193fc7",
+  "seed_rub5": "4281b10c-4f22-817d-9cec-c57596c0d3b4",
+  "seed_lt1": "4281b10c-4f22-81fa-969f-df3f7a7ef229",
+  "seed_lt2": "4281b10c-4f22-81d7-8baf-c49ece7656dc",
+  "seed_cs1": "4281b10c-4f22-8146-8c99-f47fe7480f2b",
+  "seed_cs2": "4281b10c-4f22-8146-b762-ea5bd489ce75",
+  "seed_ho1": "4281b10c-4f22-811d-8fcf-eda4177d9c29",
+  "seed_lib1": "4281b10c-4f22-818a-9818-eca4e0ff20e2",
+  "seed_lib2": "4281b10c-4f22-8123-a32c-f734fe1e0d02",
+  "seed_lib3": "4281b10c-4f22-8143-bc0d-eb9af186d1e1",
+  "seed_lib4": "4281b10c-4f22-8132-a440-d8a31998575b",
+  "seed_notice1": "4281b10c-4f22-81c4-b05c-fd6d4fba0f16",
+  "seed_notice2": "4281b10c-4f22-81e2-a221-caa4ee7815f8",
+  "seed_cal1": "4281b10c-4f22-81bb-b7c2-ce41bf8dc4cf",
+  "seed_cal2": "4281b10c-4f22-815d-87bb-f6a30b8e68df",
+  "seed_cal3": "4281b10c-4f22-81e5-93f5-ce77b5f22062",
+  "seed_leave1": "4281b10c-4f22-817e-bc27-e610931ce4df"
 }
