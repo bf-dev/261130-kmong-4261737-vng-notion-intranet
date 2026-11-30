@@ -141,5 +141,25 @@
   "v_leave_cal": "4281b10c-4f22-8188-bf91-000ce9e1bac1",
   "v_leave_form": "4281b10c-4f22-8100-90e0-000cb05d559c",
   "v_recip_default": "4281b10c-4f22-81f8-9a05-000c2a3265af",
-  "v_settings_default": "4281b10c-4f22-8100-b591-000ce09425d8"
+  "v_settings_default": "4281b10c-4f22-8100-b591-000ce09425d8",
+  "page_admin_home": "e251b10c-4f22-8273-8367-01592f790345",
+  "admin_home_reset": true,
+  "admin_home_head": [
+    "4281b10c-4f22-81ea-a730-e4e311187055"
+  ],
+  "db_fees": {
+    "db": "4281b10c-4f22-819d-b56c-fcd3ab41a4be",
+    "ds": "4281b10c-4f22-810b-ae33-000bb90418d5"
+  },
+  "db_payroll": {
+    "db": "4281b10c-4f22-81ee-8fd3-e38f5f808adb",
+    "ds": "4281b10c-4f22-8112-9186-000b2443b8b1"
+  },
+  "admin_formulas": true,
+  "seed_fee1": "4281b10c-4f22-816f-9561-cf83d55fe469",
+  "seed_pay1": "4281b10c-4f22-81e1-b020-d264bcf27605",
+  "v_fees_default": "4281b10c-4f22-81e0-98c9-000cdcc488cc",
+  "v_fees_unpaid": "4281b10c-4f22-814d-80dd-000cae255326",
+  "v_pay_default": "4281b10c-4f22-815c-8ba7-000c7680b398",
+  "v_pay_due": "4281b10c-4f22-8101-b4e8-000c638a62e1"
 }
