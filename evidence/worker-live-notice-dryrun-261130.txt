@@ -1,0 +1,6 @@
+2026-11-30T05:25:10.917Z [4261737] listening :8614
+2026-11-30T05:25:11.456Z [4261737] start v1.1.0 {"delivery":false,"bot":"4281b10c-4f22-81c6-a620-00278c8b0b38"}
+artifacts diag -> 200 matched=true
+2026-11-30T05:27:28.353Z [4261737] dry-run (TWILIO_DELIVERY_ENABLED!=1) {"kind":"notice","to":"+601****591","vars":{"1":"원장님","2":"[예시] 12월 성탄절 휴원 및 보강 안내","3":"4281b10c4f2281c4b05cfd6d4fba0f16"},"ctx":{"notice":"4281b10c-4f22-81c4-b05c-fd6d4fba0f16"}}
+2026-11-30T05:27:34.013Z [4261737] work notice 4281b10c-4f22-81c4-b05c-fd6d4fba0f16: 테스트 모드라 실제 발송 안 함 (1명 대상) (11/30 13:27)
+artifacts run -> 200 matched=true

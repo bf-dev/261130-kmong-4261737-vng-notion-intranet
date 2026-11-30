@@ -161,5 +161,16 @@
   "v_fees_default": "4281b10c-4f22-81e0-98c9-000cdcc488cc",
   "v_fees_unpaid": "4281b10c-4f22-814d-80dd-000cae255326",
   "v_pay_default": "4281b10c-4f22-815c-8ba7-000c7680b398",
-  "v_pay_due": "4281b10c-4f22-8101-b4e8-000c638a62e1"
+  "v_pay_due": "4281b10c-4f22-8101-b4e8-000c638a62e1",
+  "root_tidy": true,
+  "guide_body": [
+    "4281b10c-4f22-8156-9905-dffe1a1becc3",
+    "4281b10c-4f22-81f5-aaab-f4b70eb010db",
+    "4281b10c-4f22-81ec-977e-fb353a2cfd94",
+    "4281b10c-4f22-8161-a0f8-dac22285f3e5",
+    "4281b10c-4f22-8164-aa6c-d5e31c446822",
+    "4281b10c-4f22-81fa-b5bc-d9bd6030f71a",
+    "4281b10c-4f22-8111-b278-f1d3a6762a65",
+    "4281b10c-4f22-8159-ae4b-c73a063397c5"
+  ]
 }
