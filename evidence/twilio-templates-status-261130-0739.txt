@@ -1,0 +1,4 @@
+checked 2026-11-30T07:39:38.209Z
+notice	vng_intranet_notice_v2_ko	HX555a124f565ec1947fe68ba14eecb96d	status=pending	category=MARKETING
+leave	vng_intranet_leave_v2_ko	HX3bd8c8ad0c0f2f60fbba8f9bacb8572f	status=pending	category=UTILITY
+substitute	vng_intranet_substitute_ko	HXcb208fd7c6421b2c81b9a9c781a25f4d	status=pending	category=UTILITY

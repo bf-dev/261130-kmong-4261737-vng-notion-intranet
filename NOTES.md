@@ -1,0 +1,46 @@
+# VNG Notion intranet (Kmong 4261737, order 7766404)
+
+Notion workspace "VNG 아카데미" (space e196fb3e-77de-4c81-ba23-9fa8195efa12, customer's own workspace) plus a small
+Node worker for WhatsApp alerts and automation. Same customer as projects/260817-kmong-4261737-vng-qr-attendance
+(do NOT touch the attendance templates or that project's TWILIO_DELIVERY_ENABLED).
+
+## Access
+- We are a Workspace owner as `contact@neoworks.us` (customer invited us). Login is by email code: `mail otp` (neoworks-mail skill). hCaptcha on Notion login passes on the 2nd Continue click in a headed Chrome (Xvfb).
+- Internal integration "VNG 인트라넷 알림" (id 4281b10c-4f22-81c6-a620-00278c8b0b38); token = `NOTION_TOKEN` in the gitignored `.env` and in the Coolify app env. Never create a second connection.
+- Test teacher account `vng-teacher-test@neoworks.us` (login by email code via `mail otp`), Restricted member with the VNG 인트라넷 page shared (Can edit). Used for the lock proof. Safe to remove later (Settings, Members).
+
+## Layout (ids in build/ids.json)
+- Root page "VNG 인트라넷" 4281b10c-4f22-8065-a35d-f6111e629e04 in teamspace "VNG 아카데미 HQ": home (notices with tags 필독/학사일정/행정 + pin, integrated calendar incl. approved leave, ⚡ 빠른 입력 buttons), 루브릭 평가, 학생 마스터, 자료실, 근태 (연차·병가·대강), 설정, 📘 사용 가이드 (4281b10c-4f22-8111-aca9-cabdee81c8ff).
+- Closed teamspace "원장·행정실" with page 원장·행정실 홈 e251b10c-4f22-8273-8367-01592f790345 (fee and payroll DBs). Teamspace settings: members Full access, everyone else No access.
+- Rubric: 4 items 1 to 4 (default 3), formula total /16, 주의관찰 checkbox formula = total <= threshold from the 설정 row (default 10; worker links each new rubric row to 설정).
+- Buttons (made in the UI, the API cannot create them): rubric (평가일=Date triggered, 강사=Whoever clicked), leave (신청자=Whoever clicked, 상태=신청), counsel (상담일, 상담자, 유형=신규 상담); each opens the new page in center peek.
+
+## Build scripts
+`node build/buildN-*.mjs` in order (1 structure, 2 seed, 3 views, 4 admin, 5 guide). They are idempotent through `once()` keyed in ids.json; re-running a step skips what exists. Notion-Version 2026-03-11 (data_sources and views API). `build/check-rubric.mjs` re-checks the formula and flag.
+
+## Worker (worker/src/index.mjs, v1.1.0)
+- Polls Notion every POLL_SECONDS: notice -> WhatsApp (template notice), leave request/approval -> WhatsApp (leave), substitute -> WhatsApp (substitute), approved leave -> calendar row, rubric -> settings relation, student page record views. State is a marker on each Notion row, so redeploys never re-send.
+- `TWILIO_DELIVERY_ENABLED=0` = dry run (current). `ALLOWED_TO=+60176432591` restricts recipients for testing. Reports every run to the Artifacts API (source `vng-notion-worker-*`, customer 4261737).
+- Deploy: see DEPLOYMENT.md (Coolify, health on 100.80.6.63:8614/health).
+
+## WhatsApp templates (Twilio Content API, `node scripts/twilio-templates.mjs` = status, `--apply` creates)
+- notice `vng_intranet_notice_v2_ko` HX555a124f565ec1947fe68ba14eecb96d: Meta reclassified it MARKETING (allow_category_change=false did not stop it). Still sendable once approved, but MARKETING costs more and has opt-out rules.
+- leave `vng_intranet_leave_v2_ko` HX3bd8c8ad0c0f2f60fbba8f9bacb8572f: UTILITY.
+- substitute `vng_intranet_substitute_ko` HXcb208fd7c6421b2c81b9a9c781a25f4d: UTILITY.
+- v1 notice/leave were deleted (went MARKETING). When all are approved: set TWILIO_DELIVERY_ENABLED=1 in the Coolify env, test to +60176432591 only, then widen ALLOWED_TO.
+
+## Plan facts (Free plan, Business trial ended)
+- Block limit 1000 lifetime with 2+ members; 655 used at handover. Daily rubric rows will exhaust it: Plus is needed for real use.
+- Roles on Free: Workspace owner or Restricted member only (plain Member needs Plus). Teachers must be Restricted members with the VNG 인트라넷 page shared, NOT owners (an owner sees the 원장 space).
+- Private teamspace needs Business; the closed teamspace used here works on Free.
+- Button actions Send mail / webhook / Slack need Plus (we do not use them; the worker sends alerts).
+
+## Gotchas
+- Use the internal API (cookies) only for things the public API lacks (sharing, role checks, block usage). Scratch tools were in /tmp/kmong-work/4261737-notion/tools (napi.py, asuser.py).
+- A multi-account Chrome profile renders cached owner data even when switched to another user: prove a teacher view in a clean context with only that user's cookies.
+- Formula/rollup columns show skeletons for 20 to 25 s after load; wait before screenshots.
+- playwright-cli sessions are scoped to the cwd they were opened from.
+- Never `pkill -f "Xvfb :NNN"` from a shell whose own command line contains that string (kills the shell); kill by PID.
+
+## Evidence
+evidence/shot-*.png (each area, rubric flag, leave on calendar, teacher view and no-access), admin-teamspace-closed-no-access.png, free-plan-roles.png, twilio-*.txt, worker-*.txt.
