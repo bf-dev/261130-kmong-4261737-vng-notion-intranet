@@ -1,0 +1,9 @@
+{
+  "name": "vng-notion-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VNG Academy (Kmong 4261737) Notion intranet worker: WhatsApp alerts, approved leave to calendar, student record views",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/index.mjs", "once": "node --env-file=../.env src/index.mjs --once" }
+}

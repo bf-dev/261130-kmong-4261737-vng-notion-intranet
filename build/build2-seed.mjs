@@ -1,7 +1,7 @@
 // Step 2: seed example rows (all clearly marked [예시]).
 import { api, ids, once, title } from "./notion.mjs";
 const DIRECTOR = "1aad872b-594c-81de-9092-00023c0ecde9"; // Manjin Na (원장, workspace owner)
-const TEST_PHONE = "+60XXXXXXXXX"; // the only number we may test-send to
+const TEST_PHONE = process.env.TEST_PHONE || (process.env.ALLOWED_TO || "").split(",")[0]; // the only number we may test-send to (from .env)
 const rt = (s) => ({ rich_text: [{ type: "text", text: { content: s } }] });
 const ttl = (s) => ({ title: title(s) });
 const sel = (s) => ({ select: { name: s } });

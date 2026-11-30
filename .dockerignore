@@ -1,0 +1,7 @@
+.env
+.git
+build
+evidence
+scripts
+PROGRESS.md
+*.state.json

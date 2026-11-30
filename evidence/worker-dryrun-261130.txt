@@ -1,0 +1,13 @@
+# Worker dry runs against the live workspace, 2026-11-30 (TWILIO_DELIVERY_ENABLED=0, ALLOWED_TO=test number)
+1) new leave request (seed_leave1, 상태 신청) -> director alert dry run, marker written:
+   dry-run {"kind":"leave","to":"+601****591","vars":{"1":"Manjin Na","2":"연차","3":"12/17(목) ~ 12/18(금)","4":"4281b10c4f22817ebc27e610931ce4df"}}
+2) 상태 -> 승인: work calendar + 4281b10c-4f22-81f4-a924-d30c88a96ae4 (🌴 Manjin Na 연차, 2026-12-17..18, 구분 강사 휴가)
+3) 상태 -> 반려: work calendar - 4281b10c-4f22-81f4-a924-d30c88a96ae4 (leave not approved), relation cleared
+4) 상태 -> 승인 again: work calendar + 4281b10c-4f22-81d4-99e9-df62f98417e5 (kept, seed stays 승인 so the example shows on the calendar)
+5) 긴급 대강 + 대강 강사 -> substitute dry run:
+   dry-run {"kind":"substitute","to":"+601****591","vars":{"1":"Manjin Na","2":"12/17(목) ~ 12/18(금) 연차","3":"4281b10c4f22817ebc27e610931ce4df"}} (test fields restored afterwards)
+6) [필독] notice with empty marker:
+2026-11-30T04:47:35.764Z [4261737] dry-run (TWILIO_DELIVERY_ENABLED!=1) {"kind":"notice","to":"+601****591","vars":{"1":"[예시] 12월 성탄절 휴원 및 보강 안내","2":"4281b10c4f2281c4b05cfd6d4fba0f16"},"ctx":{"notice":"4281b10c-4f22-81c4-b05c-fd6d4fba0f16"}}
+2026-11-30T04:47:45.609Z [4261737] work notice 4281b10c-4f22-81c4-b05c-fd6d4fba0f16: 테스트 모드라 실제 발송 안 함 (1명 대상) (11/30 12:47)
+7) student views: one linked DB '학생 기록 (시간순)' with 4 tabs (레벨테스트, 상담 일지, 루브릭 누적, 인수인계), each filtered to the student, ascending by date, on both seed students
+Artifacts: every run 'artifacts diag -> 200 matched=true', 'artifacts run -> 200 matched=true'
