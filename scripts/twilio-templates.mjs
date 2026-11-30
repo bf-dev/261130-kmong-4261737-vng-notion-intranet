@@ -16,14 +16,16 @@ const apply = process.argv.includes("--apply");
 const scrub = (s) => String(s).split(sid).join("[SID]").split(tok).join("[TOKEN]");
 
 export const TEMPLATES = [
-  { key: "notice", friendly_name: "vng_intranet_notice_ko",
-    body: "[VNG 아카데미] 새 필독 공지가 등록되었습니다.\n\n제목: {{1}}\n\n아래 버튼을 눌러 노션에서 공지 내용을 확인해 주세요.",
-    button: { title: "공지 확인하기", url: "https://www.notion.so/{{2}}" },
-    sample: { "1": "12월 성탄절 휴원 및 보강 안내", "2": "4281b10c4f2281c4b05cfd6d4fba0f16" } },
-  { key: "leave", friendly_name: "vng_intranet_leave_ko",
-    body: "[VNG 아카데미] 새 근태 신청이 접수되었습니다.\n\n신청자: {{1}}\n구분: {{2}}\n기간: {{3}}\n\n아래 버튼을 눌러 노션에서 승인 또는 반려를 처리해 주세요.",
+  // v2 (2026-11-30): v1 notice/leave were re-categorised MARKETING by Meta and deleted. v2 addresses a named staff
+  // member and reports a workflow update, and is submitted with allow_category_change=false.
+  { key: "notice", friendly_name: "vng_intranet_notice_v2_ko",
+    body: "[VNG 아카데미] {{1}}님, 학원 필독 공지가 새로 등록되었습니다.\n\n공지 제목: {{2}}\n\n아래 버튼에서 공지 내용을 확인하고 업무에 반영해 주세요.",
+    button: { title: "공지 확인하기", url: "https://www.notion.so/{{3}}" },
+    sample: { "1": "김민지", "2": "12월 성탄절 휴원 및 보강 안내", "3": "4281b10c4f2281c4b05cfd6d4fba0f16" } },
+  { key: "leave", friendly_name: "vng_intranet_leave_v2_ko",
+    body: "[VNG 아카데미] {{1}}님, {{2}} 선생님의 근태 신청이 접수되었습니다.\n\n신청 내용: {{3}}\n\n아래 버튼에서 신청서를 확인하고 승인 또는 반려를 처리해 주세요.",
     button: { title: "신청서 확인하기", url: "https://www.notion.so/{{4}}" },
-    sample: { "1": "김민지", "2": "연차", "3": "12/17 ~ 12/18", "4": "4281b10c4f22817ebc27e610931ce4df" } },
+    sample: { "1": "나만진", "2": "김민지", "3": "연차, 12/17 ~ 12/18", "4": "4281b10c4f22817ebc27e610931ce4df" } },
   { key: "substitute", friendly_name: "vng_intranet_substitute_ko",
     body: "[VNG 아카데미] 긴급 대강 요청 안내입니다.\n\n{{1}} 선생님 수업의 대강을 요청드립니다.\n일정: {{2}}\n\n아래 버튼을 눌러 노션에서 자세한 내용을 확인해 주세요.",
     button: { title: "대강 내용 확인하기", url: "https://www.notion.so/{{3}}" },
@@ -55,7 +57,7 @@ for (const t of TEMPLATES) {
   let ap = await req("GET", `https://content.twilio.com/v1/Content/${c.sid}/ApprovalRequests`);
   let wa = ap.body.whatsapp || {};
   if (apply && (!wa.status || wa.status === "unsubmitted")) {
-    const s = await req("POST", `https://content.twilio.com/v1/Content/${c.sid}/ApprovalRequests/whatsapp`, { name: t.friendly_name, category: "UTILITY" });
+    const s = await req("POST", `https://content.twilio.com/v1/Content/${c.sid}/ApprovalRequests/whatsapp`, { name: t.friendly_name, category: "UTILITY", allow_category_change: t.key !== "substitute" ? false : true });
     console.log(`submit ${t.friendly_name} -> HTTP ${s.status} ${scrub(JSON.stringify(s.body)).slice(0, 300)}`);
     ap = await req("GET", `https://content.twilio.com/v1/Content/${c.sid}/ApprovalRequests`); wa = ap.body.whatsapp || {};
   }

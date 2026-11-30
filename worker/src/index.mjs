@@ -7,7 +7,7 @@
 import http from "node:http";
 import os from "node:os";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const APP = "vng-notion-worker";
 const CUSTOMER_ID = process.env.CUSTOMER_ID || "4261737";
 const env = (k, d = "") => (process.env[k] ?? d).trim();
@@ -156,6 +156,8 @@ async function sendTemplate(kind, to, vars, ctx) {
     return { ok: true, sid: body.sid };
   } catch (e) { log("twilio exception", e.message, rec); return { ok: false, error: e.message }; }
 }
+// recipient name as written in the 수신자 table, minus a leading [예시] tag
+const shortName = (n) => (String(n || "").replace(/^\[예시\]\s*/, "").trim() || "선생").slice(0, 60);
 const maskPhone = (p) => p ? p.slice(0, 4) + "****" + p.slice(-3) : "";
 function summarize(results) {
   if (!DELIVERY) return `테스트 모드라 실제 발송 안 함 (${results.length}명 대상)`;
@@ -174,7 +176,7 @@ async function jobNotices(ctx) {
     else {
       const to = ctx.recipients.filter(r => r.alerts.includes(K.alertNotice));
       const res = [];
-      for (const r of to) res.push(await sendTemplate("notice", r.phone, { 1: title.slice(0, 200), 2: noDash(n.id) }, { notice: n.id }));
+      for (const r of to) res.push(await sendTemplate("notice", r.phone, { 1: shortName(r.name), 2: title.slice(0, 200), 3: noDash(n.id) }, { notice: n.id }));
       marker = to.length ? `${summarize(res)} (${stamp()})` : `수신자 없음, 발송 안 함 (${stamp()})`;
     }
     await notion("PATCH", `/pages/${n.id}`, { properties: { "와츠앱 알림": { rich_text: rt(marker) } } });
@@ -194,7 +196,7 @@ async function jobLeave(ctx) {
     else {
       const to = ctx.recipients.filter(r => r.alerts.includes(K.alertLeave));
       const res = [];
-      for (const r of to) res.push(await sendTemplate("leave", r.phone, { 1: who.slice(0, 100), 2: kind, 3: range, 4: noDash(l.id) }, { leave: l.id }));
+      for (const r of to) res.push(await sendTemplate("leave", r.phone, { 1: shortName(r.name), 2: who.slice(0, 100), 3: `${kind}, ${range}`, 4: noDash(l.id) }, { leave: l.id }));
       marker = to.length ? `${K.markLeave} ${summarize(res)} (${stamp()})` : `${K.markLeave} 수신자 없음 (${stamp()})`;
     }
     await appendMarker(l, "알림 기록", marker);

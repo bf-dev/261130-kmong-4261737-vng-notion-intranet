@@ -1,0 +1,10 @@
+create vng_intranet_notice_v2_ko -> HTTP 201 HX555a124f565ec1947fe68ba14eecb96d
+submit vng_intranet_notice_v2_ko -> HTTP 201 {"allow_category_change":false,"bid_amount":null,"category":"UTILITY","content_type":"twilio/call-to-action","name":"vng_intranet_notice_v2_ko","rejection_reason":"","send_ttl_seconds":null,"status":"received"}
+create vng_intranet_leave_v2_ko -> HTTP 201 HX3bd8c8ad0c0f2f60fbba8f9bacb8572f
+submit vng_intranet_leave_v2_ko -> HTTP 201 {"allow_category_change":false,"bid_amount":null,"category":"UTILITY","content_type":"twilio/call-to-action","name":"vng_intranet_leave_v2_ko","rejection_reason":"","send_ttl_seconds":null,"status":"received"}
+checked 2026-11-30T05:22:30.854Z
+notice	vng_intranet_notice_v2_ko	HX555a124f565ec1947fe68ba14eecb96d	status=received	category=UTILITY
+leave	vng_intranet_leave_v2_ko	HX3bd8c8ad0c0f2f60fbba8f9bacb8572f	status=received	category=UTILITY
+substitute	vng_intranet_substitute_ko	HXcb208fd7c6421b2c81b9a9c781a25f4d	status=pending	category=UTILITY
+delete HX3e0272260fdf615ae2e2d9aa9f6784cc vng_intranet_notice_ko -> 204
+delete HX92f6ef701290267c62e5dbb70822e391 vng_intranet_leave_ko -> 204
