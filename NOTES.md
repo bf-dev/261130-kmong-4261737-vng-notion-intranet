@@ -29,8 +29,8 @@ Node worker for WhatsApp alerts and automation. Same customer as projects/260817
 - substitute `vng_intranet_substitute_ko` HXcb208fd7c6421b2c81b9a9c781a25f4d: UTILITY.
 - v1 notice/leave were deleted (went MARKETING).
 - Status read: GET https://content.twilio.com/v1/Content/{SID}/ApprovalRequests (the /ApprovalRequests/whatsapp path is POST-only, 405 on GET).
-- 2026-12-01: all 3 APPROVED (notice MARKETING, leave and substitute UTILITY). Delivery switched on (deployment luol67u4cf7qyjdkr1vjjwq0). One test per kind sent from inside the container to +60176432591 only: notice MM95c7267b5f97da5331761f200e790aba, leave MMff65155c292637e5f519ff8c6f75cc7b, substitute MMce915486dc016007472612ada0eb9d44, all `delivered`. Test script: same request as worker sendTemplate, piped as `ssh server-gate exec <app> node --input-type=module - < script.mjs` (uses the container env, no secrets on the command line).
-- 2026-12-01 08:47Z: ALLOWED_TO emptied and redeployed (lwc07miq0r1igu7wxs9vvpsc). Backlog check before the redeploy (read-only Notion query): 수신자 had 1 row ([예시] 원장님, the already-allowed +601****591), no [필독] notice with an empty 와츠앱 알림, the only 근태 row already marked. No message was sent by the change. Startup diag artifact shows `allowedTo=(any)`.
+- 2026-12-01: all 3 APPROVED (notice MARKETING, leave and substitute UTILITY). Delivery switched on (deployment luol67u4cf7qyjdkr1vjjwq0). One test per kind sent from inside the container to the then staff number (+601****591, replaced 2026-12-01) only: notice MM95c7267b5f97da5331761f200e790aba, leave MMff65155c292637e5f519ff8c6f75cc7b, substitute MMce915486dc016007472612ada0eb9d44, all `delivered`. Test script: same request as worker sendTemplate, piped as `ssh server-gate exec <app> node --input-type=module - < script.mjs` (uses the container env, no secrets on the command line).
+- 2026-12-01 08:47Z: ALLOWED_TO emptied and redeployed (lwc07miq0r1igu7wxs9vvpsc). Backlog check before the redeploy (read-only Notion query): 수신자 had 1 row ([예시] 원장님, the then staff number +601****591, already allowed), no [필독] notice with an empty 와츠앱 알림, the only 근태 row already marked. No message was sent by the change. Startup diag artifact shows `allowedTo=(any)`.
 - Backlog rule: the worker only acts on rows without a marker, and it marks rows even when a number is skipped, so emptying ALLOWED_TO never re-sends old rows. Exception: a substitute row with `[대강 번호 없음]` is retried every cycle and sends as soon as the 대강 강사's Notion user gets a 수신자 row.
 
 ## Plan facts (Free plan, Business trial ended)
@@ -48,3 +48,7 @@ Node worker for WhatsApp alerts and automation. Same customer as projects/260817
 
 ## Evidence
 evidence/shot-*.png (each area, rubric flag, leave on calendar, teacher view and no-access), admin-teamspace-closed-no-access.png, free-plan-roles.png, twilio-*.txt, worker-*.txt.
+
+## 2026-12-01: staff number changed (engineer task aa4162ac)
+- Customer asked to replace the staff number +601****591 with **+601123665879**. The 수신자 row `[예시] 원장님` (page 4281b10c-4f22-81a5-b179-cd0556619ded) now has 와츠앱 번호 +601123665879, 사용 still checked; no row added or removed. Any future test send goes to +601123665879 only.
+- The old number was in no config: `.env`, the running container env (ALLOWED_TO empty) and the 설정 data source had no hit. No env change, no redeploy; the worker reads 수신자 every cycle, and old rows keep their markers so nothing is re-sent.
