@@ -20,14 +20,17 @@ Node worker for WhatsApp alerts and automation. Same customer as projects/260817
 
 ## Worker (worker/src/index.mjs, v1.1.0)
 - Polls Notion every POLL_SECONDS: notice -> WhatsApp (template notice), leave request/approval -> WhatsApp (leave), substitute -> WhatsApp (substitute), approved leave -> calendar row, rubric -> settings relation, student page record views. State is a marker on each Notion row, so redeploys never re-send.
-- `TWILIO_DELIVERY_ENABLED=0` = dry run (current). `ALLOWED_TO=+60176432591` restricts recipients for testing. Reports every run to the Artifacts API (source `vng-notion-worker-*`, customer 4261737).
+- `TWILIO_DELIVERY_ENABLED=1` = live since 2026-12-01 (0 = dry run). `ALLOWED_TO=+60176432591` still restricts recipients: any other number in the 수신자 table is skipped (marker counts it as 실패) until ALLOWED_TO is widened or emptied. Reports every run to the Artifacts API (source `vng-notion-worker-*`, customer 4261737).
 - Deploy: see DEPLOYMENT.md (Coolify, health on 100.80.6.63:8614/health).
 
 ## WhatsApp templates (Twilio Content API, `node scripts/twilio-templates.mjs` = status, `--apply` creates)
 - notice `vng_intranet_notice_v2_ko` HX555a124f565ec1947fe68ba14eecb96d: Meta reclassified it MARKETING (allow_category_change=false did not stop it). Still sendable once approved, but MARKETING costs more and has opt-out rules.
 - leave `vng_intranet_leave_v2_ko` HX3bd8c8ad0c0f2f60fbba8f9bacb8572f: UTILITY.
 - substitute `vng_intranet_substitute_ko` HXcb208fd7c6421b2c81b9a9c781a25f4d: UTILITY.
-- v1 notice/leave were deleted (went MARKETING). When all are approved: set TWILIO_DELIVERY_ENABLED=1 in the Coolify env, test to +60176432591 only, then widen ALLOWED_TO.
+- v1 notice/leave were deleted (went MARKETING).
+- Status read: GET https://content.twilio.com/v1/Content/{SID}/ApprovalRequests (the /ApprovalRequests/whatsapp path is POST-only, 405 on GET).
+- 2026-12-01: all 3 APPROVED (notice MARKETING, leave and substitute UTILITY). Delivery switched on (deployment luol67u4cf7qyjdkr1vjjwq0). One test per kind sent from inside the container to +60176432591 only: notice MM95c7267b5f97da5331761f200e790aba, leave MMff65155c292637e5f519ff8c6f75cc7b, substitute MMce915486dc016007472612ada0eb9d44, all `delivered`. Test script: same request as worker sendTemplate, piped as `ssh server-gate exec <app> node --input-type=module - < script.mjs` (uses the container env, no secrets on the command line).
+- Next (customer agent's call): widen ALLOWED_TO (or set it empty) once the customer adds real numbers to the 수신자 table, then redeploy.
 
 ## Plan facts (Free plan, Business trial ended)
 - Block limit 1000 lifetime with 2+ members; 655 used at handover. Daily rubric rows will exhaust it: Plus is needed for real use.
